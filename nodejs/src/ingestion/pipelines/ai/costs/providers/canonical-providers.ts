@@ -1,5 +1,5 @@
 // Auto-generated from OpenRouter API - Do not edit manually
-// Generated at: 2026-07-10 11:00:36 UTC
+// Generated at: 2026-07-10 20:28:31 UTC
 
 export type CanonicalProvider =
     | 'default'
@@ -34,7 +34,6 @@ export type CanonicalProvider =
     | 'chutes-fp4'
     | 'chutes-fp8'
     | 'chutes-int4'
-    | 'clarifai-bf16'
     | 'cloudflare'
     | 'cloudflare-fp8'
     | 'cohere'
