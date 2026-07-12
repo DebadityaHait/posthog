@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const EarlyAccessFeatureListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -53,7 +55,7 @@ export const EarlyAccessFeatureCreateBody = /* @__PURE__ */ zod
             .max(earlyAccessFeatureCreateBodyDocumentationUrlMax)
             .optional()
             .describe('URL to external documentation for this feature. Shown to users in the opt-in UI.'),
-        payload: zod.unknown().optional().describe('Arbitrary JSON metadata associated with this feature.'),
+        payload: jsonValueSchema.optional().describe('Arbitrary JSON metadata associated with this feature.'),
         feature_flag_id: zod
             .number()
             .optional()

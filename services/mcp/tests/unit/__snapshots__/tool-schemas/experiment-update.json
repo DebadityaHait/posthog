@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "allow_unknown_events": {
@@ -5711,7 +5744,9 @@
             },
             "type": "array"
         },
-        "stats_config": {},
+        "stats_config": {
+            "$ref": "#/$defs/__schema0"
+        },
         "update_feature_flag_params": {
             "description": "When true, sync the flag config sent in this request (via the `feature_flag` object) to the linked feature flag. Draft experiments always sync regardless. On a running experiment, `feature_flag` config without this flag is rejected.",
             "type": "boolean"

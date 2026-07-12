@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const ListQueryParams = /* @__PURE__ */ zod.object({
     limit: zod.number().optional().describe('Number of results to return per page.'),
     offset: zod.number().optional().describe('The initial index from which to return the results.'),
@@ -353,8 +355,7 @@ export const UserHomeSettingsPartialUpdateBody = /* @__PURE__ */ zod.object({
                     .describe(
                         'Scene key (logic key) for the destination, paired with `sceneParams` for deeper routing context.'
                     ),
-                sceneParams: zod
-                    .unknown()
+                sceneParams: jsonValueSchema
                     .optional()
                     .describe(
                         'Free-form scene parameters captured at pin time, used by the frontend to rehydrate the destination.'
@@ -422,8 +423,7 @@ export const UserHomeSettingsPartialUpdateBody = /* @__PURE__ */ zod.object({
                     .describe(
                         'Scene key (logic key) for the destination, paired with `sceneParams` for deeper routing context.'
                     ),
-                sceneParams: zod
-                    .unknown()
+                sceneParams: jsonValueSchema
                     .optional()
                     .describe(
                         'Free-form scene parameters captured at pin time, used by the frontend to rehydrate the destination.'

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * List all endpoints for the team.
  */
@@ -45,8 +47,7 @@ export const EndpointsCreateBody = /* @__PURE__ */ zod
             .describe(
                 'Unique URL-safe name. Must start with a letter, only letters/numbers/hyphens/underscores, max 128 chars.'
             ),
-        query: zod
-            .unknown()
+        query: jsonValueSchema
             .optional()
             .describe('HogQL or insight query this endpoint executes. Changing this auto-creates a new version.'),
         description: zod.string().nullish().describe('Human-readable description of what this endpoint returns.'),
@@ -118,8 +119,7 @@ export const EndpointsPartialUpdateBody = /* @__PURE__ */ zod
             .describe(
                 'Unique URL-safe name. Must start with a letter, only letters/numbers/hyphens/underscores, max 128 chars.'
             ),
-        query: zod
-            .unknown()
+        query: jsonValueSchema
             .optional()
             .describe('HogQL or insight query this endpoint executes. Changing this auto-creates a new version.'),
         description: zod.string().nullish().describe('Human-readable description of what this endpoint returns.'),

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const ExternalDataSchemasListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -129,11 +131,9 @@ export const ExternalDataSchemasPartialUpdateBody = /* @__PURE__ */ zod.object({
             zod.object({
                 column: zod.string(),
                 operator: zod.string().describe('One of: > >= < <= = != IN "NOT IN".'),
-                value: zod
-                    .unknown()
-                    .describe(
-                        "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
-                    ),
+                value: jsonValueSchema.describe(
+                    "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
+                ),
             })
         )
         .nullish()
@@ -240,11 +240,9 @@ export const ExternalDataSchemasCancelCreateBody = /* @__PURE__ */ zod.object({
             zod.object({
                 column: zod.string(),
                 operator: zod.string().describe('One of: > >= < <= = != IN "NOT IN".'),
-                value: zod
-                    .unknown()
-                    .describe(
-                        "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
-                    ),
+                value: jsonValueSchema.describe(
+                    "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
+                ),
             })
         )
         .nullish()
@@ -360,11 +358,9 @@ export const ExternalDataSchemasIncrementalFieldsCreateBody = /* @__PURE__ */ zo
             zod.object({
                 column: zod.string(),
                 operator: zod.string().describe('One of: > >= < <= = != IN "NOT IN".'),
-                value: zod
-                    .unknown()
-                    .describe(
-                        "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
-                    ),
+                value: jsonValueSchema.describe(
+                    "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
+                ),
             })
         )
         .nullish()
@@ -471,11 +467,9 @@ export const ExternalDataSchemasReloadCreateBody = /* @__PURE__ */ zod.object({
             zod.object({
                 column: zod.string(),
                 operator: zod.string().describe('One of: > >= < <= = != IN "NOT IN".'),
-                value: zod
-                    .unknown()
-                    .describe(
-                        "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
-                    ),
+                value: jsonValueSchema.describe(
+                    "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
+                ),
             })
         )
         .nullish()
@@ -582,11 +576,9 @@ export const ExternalDataSchemasResyncCreateBody = /* @__PURE__ */ zod.object({
             zod.object({
                 column: zod.string(),
                 operator: zod.string().describe('One of: > >= < <= = != IN "NOT IN".'),
-                value: zod
-                    .unknown()
-                    .describe(
-                        "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
-                    ),
+                value: jsonValueSchema.describe(
+                    "Comparison value; must match the column's type. For `IN` / `NOT IN`, a comma-separated list (e.g. `1, 2, 3` or `'a','b'`)."
+                ),
             })
         )
         .nullish()
@@ -1467,7 +1459,7 @@ export const ExternalDataSourcesPartialUpdateBody = /* @__PURE__ */ zod
             .describe(
                 'Whether this synced source is also live-queryable via direct connection. Defaults to true for new sources; ignored for pure direct-query sources.'
             ),
-        job_inputs: zod.unknown().optional(),
+        job_inputs: jsonValueSchema.optional(),
     })
     .describe('Mixin for serializers to add user access control fields')
 
@@ -1520,7 +1512,7 @@ export const ExternalDataSourcesCreateWebhookCreateBody = /* @__PURE__ */ zod
             .describe(
                 'Whether this synced source is also live-queryable via direct connection. Defaults to true for new sources; ignored for pure direct-query sources.'
             ),
-        job_inputs: zod.unknown().optional(),
+        job_inputs: jsonValueSchema.optional(),
     })
     .describe('Mixin for serializers to add user access control fields')
 
@@ -1561,7 +1553,7 @@ export const ExternalDataSourcesDeleteWebhookCreateBody = /* @__PURE__ */ zod
             .describe(
                 'Whether this synced source is also live-queryable via direct connection. Defaults to true for new sources; ignored for pure direct-query sources.'
             ),
-        job_inputs: zod.unknown().optional(),
+        job_inputs: jsonValueSchema.optional(),
     })
     .describe('Mixin for serializers to add user access control fields')
 
@@ -1687,7 +1679,7 @@ export const ExternalDataSourcesUpdateWebhookInputsCreateBody = /* @__PURE__ */ 
             .describe(
                 'Whether this synced source is also live-queryable via direct connection. Defaults to true for new sources; ignored for pure direct-query sources.'
             ),
-        job_inputs: zod.unknown().optional(),
+        job_inputs: jsonValueSchema.optional(),
     })
     .describe('Mixin for serializers to add user access control fields')
 

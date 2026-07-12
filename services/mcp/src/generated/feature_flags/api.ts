@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const FeatureFlagsCopyFlagsCreateParams = /* @__PURE__ */ zod.object({
     organization_id: zod
         .string()
@@ -136,11 +138,9 @@ export const FeatureFlagsCreateBody = /* @__PURE__ */ zod.object({
                                             .number()
                                             .nullish()
                                             .describe('Group type index when using group-based filters.'),
-                                        value: zod
-                                            .unknown()
-                                            .describe(
-                                                'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                            ),
+                                        value: jsonValueSchema.describe(
+                                            'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                        ),
                                         operator: zod
                                             .enum([
                                                 'exact',
@@ -184,8 +184,7 @@ export const FeatureFlagsCreateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                             ),
-                                        value: zod
-                                            .unknown()
+                                        value: jsonValueSchema
                                             .optional()
                                             .describe(
                                                 'Optional value. Runtime behavior determines whether this is ignored.'
@@ -306,9 +305,9 @@ export const FeatureFlagsCreateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                             ),
-                                        value: zod
-                                            .unknown()
-                                            .describe('Cohort comparison value (single or list, depending on usage).'),
+                                        value: jsonValueSchema.describe(
+                                            'Cohort comparison value (single or list, depending on usage).'
+                                        ),
                                     }),
                                     zod.object({
                                         key: zod.string().describe('Property key used in this feature flag condition.'),
@@ -332,7 +331,7 @@ export const FeatureFlagsCreateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                             ),
-                                        value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                        value: jsonValueSchema.describe('Value to compare flag evaluation against.'),
                                     }),
                                 ])
                             )
@@ -498,11 +497,9 @@ export const FeatureFlagsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                             .number()
                                             .nullish()
                                             .describe('Group type index when using group-based filters.'),
-                                        value: zod
-                                            .unknown()
-                                            .describe(
-                                                'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                            ),
+                                        value: jsonValueSchema.describe(
+                                            'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                        ),
                                         operator: zod
                                             .enum([
                                                 'exact',
@@ -546,8 +543,7 @@ export const FeatureFlagsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                             ),
-                                        value: zod
-                                            .unknown()
+                                        value: jsonValueSchema
                                             .optional()
                                             .describe(
                                                 'Optional value. Runtime behavior determines whether this is ignored.'
@@ -668,9 +664,9 @@ export const FeatureFlagsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                             ),
-                                        value: zod
-                                            .unknown()
-                                            .describe('Cohort comparison value (single or list, depending on usage).'),
+                                        value: jsonValueSchema.describe(
+                                            'Cohort comparison value (single or list, depending on usage).'
+                                        ),
                                     }),
                                     zod.object({
                                         key: zod.string().describe('Property key used in this feature flag condition.'),
@@ -694,7 +690,7 @@ export const FeatureFlagsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                             .describe(
                                                 'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                             ),
-                                        value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                        value: jsonValueSchema.describe('Value to compare flag evaluation against.'),
                                     }),
                                 ])
                             )
@@ -892,8 +888,7 @@ export const FeatureFlagsTestEvaluationCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             'Optional point-in-time to evaluate the flag against — both flag conditions and person properties are reconstructed as they existed at that timestamp. ISO 8601 with timezone, e.g. ``2026-04-29T15:30:00Z`` or ``2026-04-29T15:30:00+00:00``. Naive timestamps (no timezone) are interpreted as UTC.'
         ),
-    groups: zod
-        .unknown()
+    groups: jsonValueSchema
         .optional()
         .describe('Groups for feature flag evaluation (JSON object, defaults to empty dict)'),
 })
@@ -1152,11 +1147,9 @@ export const ScheduledChangesCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             'The type of record to modify. Currently only "FeatureFlag" is supported.\n\n* `FeatureFlag` - feature flag'
         ),
-    payload: zod
-        .unknown()
-        .describe(
-            "The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys)."
-        ),
+    payload: jsonValueSchema.describe(
+        "The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys)."
+    ),
     scheduled_at: zod.iso
         .datetime({ offset: true })
         .describe("ISO 8601 datetime when the change should be applied (e.g. '2025-06-01T14:00:00Z')."),
@@ -1223,8 +1216,7 @@ export const ScheduledChangesPartialUpdateBody = /* @__PURE__ */ zod.object({
         .describe(
             'The type of record to modify. Currently only "FeatureFlag" is supported.\n\n* `FeatureFlag` - feature flag'
         ),
-    payload: zod
-        .unknown()
+    payload: jsonValueSchema
         .optional()
         .describe(
             "The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys)."

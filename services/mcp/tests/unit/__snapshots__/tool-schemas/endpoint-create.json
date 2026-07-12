@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "data_freshness_seconds": {
@@ -46,6 +79,7 @@
             "description": "Unique URL-safe name. Must start with a letter, only letters/numbers/hyphens/underscores, max 128 chars."
         },
         "query": {
+            "$ref": "#/$defs/__schema0",
             "description": "HogQL or insight query this endpoint executes. Changing this auto-creates a new version."
         },
         "tags": {

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const MessagingTemplatesListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -267,20 +269,17 @@ export const MessagingTemplatesDesignPartialUpdateBody = /* @__PURE__ */ zod.obj
                     .string()
                     .optional()
                     .describe('Target column id. Required for add_content and move_content.'),
-                patch: zod
-                    .unknown()
+                patch: jsonValueSchema
                     .optional()
                     .describe(
                         "update_* only. Partial fields deep-merged into the existing node; a null leaf deletes that key. e.g. {values: {text: '<p>Hi</p>'}} changes only the block's text."
                     ),
-                content: zod
-                    .unknown()
+                content: jsonValueSchema
                     .optional()
                     .describe(
                         "add_content only. A content block {type, values: {...}}; omit id and values._meta — they're assigned server-side. type is one of text, heading, button, image, divider, html, etc."
                     ),
-                row: zod
-                    .unknown()
+                row: jsonValueSchema
                     .optional()
                     .describe(
                         'add_row only. A full row {cells, columns: [{contents: [...], values}], values}; ids and Unlayer numbering are assigned server-side for the row and everything nested in it.'

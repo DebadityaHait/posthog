@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "description": "Mixin for serializers to add user access control fields",
     "properties": {
@@ -36,7 +69,9 @@
                                                                 },
                                                                 "type": "array"
                                                             },
-                                                            "bytecode": {},
+                                                            "bytecode": {
+                                                                "$ref": "#/$defs/__schema0"
+                                                            },
                                                             "bytecode_error": {
                                                                 "type": "string"
                                                             },
@@ -83,7 +118,9 @@
                                                                 ],
                                                                 "type": "string"
                                                             },
-                                                            "transpiled": {}
+                                                            "transpiled": {
+                                                                "$ref": "#/$defs/__schema0"
+                                                            }
                                                         },
                                                         "type": "object"
                                                     },
@@ -118,7 +155,9 @@
                                                                     },
                                                                     "type": "array"
                                                                 },
-                                                                "bytecode": {},
+                                                                "bytecode": {
+                                                                    "$ref": "#/$defs/__schema0"
+                                                                },
                                                                 "bytecode_error": {
                                                                     "type": "string"
                                                                 },
@@ -165,7 +204,9 @@
                                                                     ],
                                                                     "type": "string"
                                                                 },
-                                                                "transpiled": {}
+                                                                "transpiled": {
+                                                                    "$ref": "#/$defs/__schema0"
+                                                                }
                                                             },
                                                             "type": "object"
                                                         },
@@ -218,7 +259,9 @@
                                         },
                                         "type": "array"
                                     },
-                                    "bytecode": {},
+                                    "bytecode": {
+                                        "$ref": "#/$defs/__schema0"
+                                    },
                                     "bytecode_error": {
                                         "type": "string"
                                     },
@@ -261,7 +304,9 @@
                                         "enum": ["events", "person-updates", "data-warehouse-table"],
                                         "type": "string"
                                     },
-                                    "transpiled": {}
+                                    "transpiled": {
+                                        "$ref": "#/$defs/__schema0"
+                                    }
                                 },
                                 "type": "object"
                             },
@@ -294,6 +339,7 @@
                         "description": "On failure: continue (skip the action and proceed) or abort (stop the run).\n\n* `continue` - continue\n* `abort` - abort"
                     },
                     "output_variable": {
+                        "$ref": "#/$defs/__schema0",
                         "description": "Output variable definition for downstream actions."
                     },
                     "type": {
@@ -316,6 +362,7 @@
                 {
                     "properties": {
                         "bytecode": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Compiled server-side from 'filters'. Do not set; ignored if sent."
                         },
                         "events": {
@@ -335,7 +382,9 @@
                                                 },
                                                 "type": "array"
                                             },
-                                            "bytecode": {},
+                                            "bytecode": {
+                                                "$ref": "#/$defs/__schema0"
+                                            },
                                             "bytecode_error": {
                                                 "type": "string"
                                             },
@@ -378,7 +427,9 @@
                                                 "enum": ["events", "person-updates", "data-warehouse-table"],
                                                 "type": "string"
                                             },
-                                            "transpiled": {}
+                                            "transpiled": {
+                                                "$ref": "#/$defs/__schema0"
+                                            }
                                         },
                                         "type": "object"
                                     }
@@ -483,6 +534,7 @@
                 {
                     "properties": {
                         "bytecode": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Auto-compiled from hash. Do not set."
                         },
                         "hash": {

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const SurveysListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -126,11 +128,9 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
                                                 .number()
                                                 .nullish()
                                                 .describe('Group type index when using group-based filters.'),
-                                            value: zod
-                                                .unknown()
-                                                .describe(
-                                                    'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                                ),
+                                            value: jsonValueSchema.describe(
+                                                'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                            ),
                                             operator: zod
                                                 .enum([
                                                     'exact',
@@ -176,8 +176,7 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                                 ),
-                                            value: zod
-                                                .unknown()
+                                            value: jsonValueSchema
                                                 .optional()
                                                 .describe(
                                                     'Optional value. Runtime behavior determines whether this is ignored.'
@@ -308,11 +307,9 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                                 ),
-                                            value: zod
-                                                .unknown()
-                                                .describe(
-                                                    'Cohort comparison value (single or list, depending on usage).'
-                                                ),
+                                            value: jsonValueSchema.describe(
+                                                'Cohort comparison value (single or list, depending on usage).'
+                                            ),
                                         }),
                                         zod.object({
                                             key: zod
@@ -338,7 +335,9 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                                 ),
-                                            value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                            value: jsonValueSchema.describe(
+                                                'Value to compare flag evaluation against.'
+                                            ),
                                         }),
                                     ])
                                 )
@@ -839,7 +838,7 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
         .min(surveysCreateBodyResponseSamplingLimitMin)
         .max(surveysCreateBodyResponseSamplingLimitMax)
         .nullish(),
-    response_sampling_daily_limits: zod.unknown().optional(),
+    response_sampling_daily_limits: jsonValueSchema.optional(),
     enable_partial_responses: zod
         .boolean()
         .nullish()
@@ -854,9 +853,9 @@ export const SurveysCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             "BCP-47 language code (e.g. 'en', 'es', 'es-MX') describing the language of the survey's untranslated text. Defaults to 'en'. Cannot also appear as a key in `translations`."
         ),
-    translations: zod.unknown().optional(),
+    translations: jsonValueSchema.optional(),
     _create_in_folder: zod.string().optional(),
-    form_content: zod.unknown().optional(),
+    form_content: jsonValueSchema.optional(),
 })
 
 export const SurveysRetrieveParams = /* @__PURE__ */ zod.object({
@@ -963,11 +962,9 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
                                                 .number()
                                                 .nullish()
                                                 .describe('Group type index when using group-based filters.'),
-                                            value: zod
-                                                .unknown()
-                                                .describe(
-                                                    'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                                ),
+                                            value: jsonValueSchema.describe(
+                                                'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                            ),
                                             operator: zod
                                                 .enum([
                                                     'exact',
@@ -1013,8 +1010,7 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                                 ),
-                                            value: zod
-                                                .unknown()
+                                            value: jsonValueSchema
                                                 .optional()
                                                 .describe(
                                                     'Optional value. Runtime behavior determines whether this is ignored.'
@@ -1145,11 +1141,9 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                                 ),
-                                            value: zod
-                                                .unknown()
-                                                .describe(
-                                                    'Cohort comparison value (single or list, depending on usage).'
-                                                ),
+                                            value: jsonValueSchema.describe(
+                                                'Cohort comparison value (single or list, depending on usage).'
+                                            ),
                                         }),
                                         zod.object({
                                             key: zod
@@ -1175,7 +1169,9 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
                                                 .describe(
                                                     'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                                 ),
-                                            value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                            value: jsonValueSchema.describe(
+                                                'Value to compare flag evaluation against.'
+                                            ),
                                         }),
                                     ])
                                 )
@@ -1676,7 +1672,7 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
         .min(surveysPartialUpdateBodyResponseSamplingLimitMin)
         .max(surveysPartialUpdateBodyResponseSamplingLimitMax)
         .nullish(),
-    response_sampling_daily_limits: zod.unknown().optional(),
+    response_sampling_daily_limits: jsonValueSchema.optional(),
     enable_partial_responses: zod
         .boolean()
         .nullish()
@@ -1691,9 +1687,9 @@ export const SurveysPartialUpdateBody = /* @__PURE__ */ zod.object({
         .describe(
             "BCP-47 language code (e.g. 'en', 'es', 'es-MX') describing the language of the survey's untranslated text. Defaults to 'en'. Cannot also appear as a key in `translations`."
         ),
-    translations: zod.unknown().optional(),
+    translations: jsonValueSchema.optional(),
     _create_in_folder: zod.string().optional(),
-    form_content: zod.unknown().optional(),
+    form_content: jsonValueSchema.optional(),
 })
 
 export const SurveysDestroyParams = /* @__PURE__ */ zod.object({

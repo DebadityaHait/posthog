@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const TracingSpansAggregateCreateParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -92,8 +94,7 @@ export const TracingSpansAggregateCreateBody = /* @__PURE__ */ zod.object({
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -217,8 +218,7 @@ export const TracingSpansAttributeBreakdownCreateBody = /* @__PURE__ */ zod.obje
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -342,8 +342,7 @@ export const TracingSpansCountCreateBody = /* @__PURE__ */ zod.object({
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -427,8 +426,7 @@ export const TracingSpansDurationHistogramCreateBody = /* @__PURE__ */ zod.objec
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -537,8 +535,7 @@ export const TracingSpansQueryCreateBody = /* @__PURE__ */ zod.object({
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -666,8 +663,7 @@ export const TracingSpansSparklineCreateBody = /* @__PURE__ */ zod.object({
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'
@@ -825,8 +821,7 @@ export const TracingSpansTreeCreateBody = /* @__PURE__ */ zod.object({
                             .describe(
                                 'Comparison operator.\n\n* `exact` - exact\n* `is_not` - is_not\n* `icontains` - icontains\n* `not_icontains` - not_icontains\n* `regex` - regex\n* `not_regex` - not_regex\n* `gt` - gt\n* `lt` - lt\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                             ),
-                        value: zod
-                            .unknown()
+                        value: jsonValueSchema
                             .optional()
                             .describe(
                                 'Value to compare against. String, number, or array of strings. Omit for is_set/is_not_set operators.'

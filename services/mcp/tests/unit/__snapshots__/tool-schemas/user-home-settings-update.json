@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "homepage": {
@@ -59,6 +92,7 @@
                             "description": "Scene key (logic key) for the destination, paired with `sceneParams` for deeper routing context."
                         },
                         "sceneParams": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Free-form scene parameters captured at pin time, used by the frontend to rehydrate the destination."
                         },
                         "search": {
@@ -136,6 +170,7 @@
                         "description": "Scene key (logic key) for the destination, paired with `sceneParams` for deeper routing context."
                     },
                     "sceneParams": {
+                        "$ref": "#/$defs/__schema0",
                         "description": "Free-form scene parameters captured at pin time, used by the frontend to rehydrate the destination."
                     },
                     "search": {

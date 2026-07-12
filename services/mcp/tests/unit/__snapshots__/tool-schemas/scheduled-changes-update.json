@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "cron_expression": {
@@ -39,6 +72,7 @@
             "type": "string"
         },
         "payload": {
+            "$ref": "#/$defs/__schema0",
             "description": "The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys)."
         },
         "record_id": {

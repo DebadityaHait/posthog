@@ -22,6 +22,7 @@ import {
     applyNestedExclusions,
     filterSchemaByOperationIds,
     preprocessSchema,
+    replaceUnconstrainedZodSchemas,
     runOrvalParallel,
 } from '@posthog/openapi-codegen'
 
@@ -182,10 +183,8 @@ function postprocessOrvalOutput(outputFile) {
         /\n\s*\.describe\(\n\s*(['"`])\* `(?:\\.|(?!\1)[\s\S])*?\1\n\s*\)(?=\s*(?:\.(?:optional|nullish)\(\)\s*)?\.describe\()/g,
         ''
     )
-    const annotated = withoutRedundantEnumDescriptions.replace(
-        /^(export const \w+ =) (zod\.)/gm,
-        '$1 /* @__PURE__ */ $2'
-    )
+    const withExplicitJsonSchemas = replaceUnconstrainedZodSchemas(withoutRedundantEnumDescriptions)
+    const annotated = withExplicitJsonSchemas.replace(/^(export const \w+ =) (zod\.)/gm, '$1 /* @__PURE__ */ $2')
     fs.writeFileSync(outputFile, annotated)
 }
 

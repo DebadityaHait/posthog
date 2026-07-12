@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "description": {
@@ -82,6 +115,7 @@
                                             "type": "string"
                                         },
                                         "value": {
+                                            "$ref": "#/$defs/__schema0",
                                             "description": "Comparison value for the property filter. Supports strings, numbers, booleans, and arrays."
                                         }
                                     },
@@ -127,6 +161,7 @@
                                             "type": "string"
                                         },
                                         "value": {
+                                            "$ref": "#/$defs/__schema0",
                                             "description": "Optional value. Runtime behavior determines whether this is ignored."
                                         }
                                     },
@@ -323,6 +358,7 @@
                                             "type": "string"
                                         },
                                         "value": {
+                                            "$ref": "#/$defs/__schema0",
                                             "description": "Cohort comparison value (single or list, depending on usage)."
                                         }
                                     },
@@ -368,6 +404,7 @@
                                             "type": "string"
                                         },
                                         "value": {
+                                            "$ref": "#/$defs/__schema0",
                                             "description": "Value to compare flag evaluation against."
                                         }
                                     },

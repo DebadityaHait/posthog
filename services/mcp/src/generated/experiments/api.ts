@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const ExperimentHoldoutsListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -67,11 +69,9 @@ export const ExperimentHoldoutsCreateBody = /* @__PURE__ */ zod
                                         .number()
                                         .nullish()
                                         .describe('Group type index when using group-based filters.'),
-                                    value: zod
-                                        .unknown()
-                                        .describe(
-                                            'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                        ),
+                                    value: jsonValueSchema.describe(
+                                        'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                    ),
                                     operator: zod
                                         .enum([
                                             'exact',
@@ -115,8 +115,7 @@ export const ExperimentHoldoutsCreateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                         ),
-                                    value: zod
-                                        .unknown()
+                                    value: jsonValueSchema
                                         .optional()
                                         .describe(
                                             'Optional value. Runtime behavior determines whether this is ignored.'
@@ -237,9 +236,9 @@ export const ExperimentHoldoutsCreateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                         ),
-                                    value: zod
-                                        .unknown()
-                                        .describe('Cohort comparison value (single or list, depending on usage).'),
+                                    value: jsonValueSchema.describe(
+                                        'Cohort comparison value (single or list, depending on usage).'
+                                    ),
                                 }),
                                 zod.object({
                                     key: zod.string().describe('Property key used in this feature flag condition.'),
@@ -263,7 +262,7 @@ export const ExperimentHoldoutsCreateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                         ),
-                                    value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                    value: jsonValueSchema.describe('Value to compare flag evaluation against.'),
                                 }),
                             ])
                         )
@@ -344,11 +343,9 @@ export const ExperimentHoldoutsPartialUpdateBody = /* @__PURE__ */ zod
                                         .number()
                                         .nullish()
                                         .describe('Group type index when using group-based filters.'),
-                                    value: zod
-                                        .unknown()
-                                        .describe(
-                                            'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
-                                        ),
+                                    value: jsonValueSchema.describe(
+                                        'Comparison value for the property filter. Supports strings, numbers, booleans, and arrays.'
+                                    ),
                                     operator: zod
                                         .enum([
                                             'exact',
@@ -392,8 +389,7 @@ export const ExperimentHoldoutsPartialUpdateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Existence operator.\n\n* `is_set` - is_set\n* `is_not_set` - is_not_set'
                                         ),
-                                    value: zod
-                                        .unknown()
+                                    value: jsonValueSchema
                                         .optional()
                                         .describe(
                                             'Optional value. Runtime behavior determines whether this is ignored.'
@@ -514,9 +510,9 @@ export const ExperimentHoldoutsPartialUpdateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Membership operator for cohort properties.\n\n* `in` - in\n* `not_in` - not_in'
                                         ),
-                                    value: zod
-                                        .unknown()
-                                        .describe('Cohort comparison value (single or list, depending on usage).'),
+                                    value: jsonValueSchema.describe(
+                                        'Cohort comparison value (single or list, depending on usage).'
+                                    ),
                                 }),
                                 zod.object({
                                     key: zod.string().describe('Property key used in this feature flag condition.'),
@@ -540,7 +536,7 @@ export const ExperimentHoldoutsPartialUpdateBody = /* @__PURE__ */ zod
                                         .describe(
                                             'Operator for feature flag dependency evaluation.\n\n* `flag_evaluates_to` - flag_evaluates_to'
                                         ),
-                                    value: zod.unknown().describe('Value to compare flag evaluation against.'),
+                                    value: jsonValueSchema.describe('Value to compare flag evaluation against.'),
                                 }),
                             ])
                         )
@@ -616,11 +612,9 @@ export const ExperimentSavedMetricsCreateBody = /* @__PURE__ */ zod
             .max(experimentSavedMetricsCreateBodyDescriptionMax)
             .nullish()
             .describe('Short description of what the metric measures.'),
-        query: zod
-            .unknown()
-            .describe(
-                "ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics."
-            ),
+        query: jsonValueSchema.describe(
+            "ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics."
+        ),
         tags: zod.array(zod.unknown()).optional(),
     })
     .describe('Mixin for serializers to add user access control fields')
@@ -659,8 +653,7 @@ export const ExperimentSavedMetricsPartialUpdateBody = /* @__PURE__ */ zod
             .max(experimentSavedMetricsPartialUpdateBodyDescriptionMax)
             .nullish()
             .describe('Short description of what the metric measures.'),
-        query: zod
-            .unknown()
+        query: jsonValueSchema
             .optional()
             .describe(
                 "ExperimentMetric JSON. Must have kind='ExperimentMetric' and a metric_type: 'mean' (set source to an EventsNode with an event name), 'funnel' (set series to an array of EventsNode steps), 'ratio' (set numerator and denominator EventsNode entries), or 'retention' (set start_event and completion_event). Legacy kinds (ExperimentTrendsQuery, ExperimentFunnelsQuery) are rejected for new shared metrics."
@@ -1047,14 +1040,14 @@ export const ExperimentsCreateBody = /* @__PURE__ */ zod
             .describe(
                 'Variant keys to exclude from metric result calculations. Excluded variants are still served to users but omitted from statistical analysis. The baseline variant and holdout pseudo-variants cannot be excluded. Canonical home for what historically lived in `parameters.excluded_variants`.'
             ),
-        secondary_metrics: zod.unknown().optional(),
+        secondary_metrics: jsonValueSchema.optional(),
         saved_metrics_ids: zod
             .array(zod.unknown())
             .nullish()
             .describe(
                 "IDs of shared saved metrics to attach to this experiment. Each item has 'id' (saved metric ID) and 'metadata' with 'type' (primary or secondary)."
             ),
-        filters: zod.unknown().optional(),
+        filters: jsonValueSchema.optional(),
         archived: zod
             .boolean()
             .default(experimentsCreateBodyArchivedDefault)
@@ -4232,8 +4225,8 @@ export const ExperimentsCreateBody = /* @__PURE__ */ zod
             ])
             .optional()
             .describe('Secondary metrics for additional measurements. Same format as primary metrics.'),
-        stats_config: zod.unknown().optional(),
-        scheduling_config: zod.unknown().optional(),
+        stats_config: jsonValueSchema.optional(),
+        scheduling_config: jsonValueSchema.optional(),
         allow_unknown_events: zod
             .boolean()
             .default(experimentsCreateBodyAllowUnknownEventsDefault)
@@ -4259,8 +4252,8 @@ export const ExperimentsCreateBody = /* @__PURE__ */ zod
             .max(experimentsCreateBodyConclusionCommentMax)
             .nullish()
             .describe('Comment about the experiment conclusion.'),
-        primary_metrics_ordered_uuids: zod.unknown().optional(),
-        secondary_metrics_ordered_uuids: zod.unknown().optional(),
+        primary_metrics_ordered_uuids: jsonValueSchema.optional(),
+        secondary_metrics_ordered_uuids: jsonValueSchema.optional(),
         only_count_matured_users: zod.boolean().optional(),
         update_feature_flag_params: zod
             .boolean()
@@ -4603,14 +4596,14 @@ export const ExperimentsPartialUpdateBody = /* @__PURE__ */ zod
             .describe(
                 'Variant keys to exclude from metric result calculations. Excluded variants are still served to users but omitted from statistical analysis. The baseline variant and holdout pseudo-variants cannot be excluded. Canonical home for what historically lived in `parameters.excluded_variants`.'
             ),
-        secondary_metrics: zod.unknown().optional(),
+        secondary_metrics: jsonValueSchema.optional(),
         saved_metrics_ids: zod
             .array(zod.unknown())
             .nullish()
             .describe(
                 "IDs of shared saved metrics to attach to this experiment. Each item has 'id' (saved metric ID) and 'metadata' with 'type' (primary or secondary)."
             ),
-        filters: zod.unknown().optional(),
+        filters: jsonValueSchema.optional(),
         archived: zod.boolean().optional().describe('Whether the experiment is archived.'),
         deleted: zod.boolean().nullish(),
         type: zod
@@ -7793,8 +7786,8 @@ export const ExperimentsPartialUpdateBody = /* @__PURE__ */ zod
             ])
             .optional()
             .describe('Secondary metrics for additional measurements. Same format as primary metrics.'),
-        stats_config: zod.unknown().optional(),
-        scheduling_config: zod.unknown().optional(),
+        stats_config: jsonValueSchema.optional(),
+        scheduling_config: jsonValueSchema.optional(),
         allow_unknown_events: zod
             .boolean()
             .optional()
@@ -7820,8 +7813,8 @@ export const ExperimentsPartialUpdateBody = /* @__PURE__ */ zod
             .max(experimentsPartialUpdateBodyConclusionCommentMax)
             .nullish()
             .describe('Comment about the experiment conclusion.'),
-        primary_metrics_ordered_uuids: zod.unknown().optional(),
-        secondary_metrics_ordered_uuids: zod.unknown().optional(),
+        primary_metrics_ordered_uuids: jsonValueSchema.optional(),
+        secondary_metrics_ordered_uuids: jsonValueSchema.optional(),
         only_count_matured_users: zod.boolean().optional(),
         update_feature_flag_params: zod
             .boolean()
@@ -8104,14 +8097,14 @@ export const ExperimentsDuplicateCreateBody = /* @__PURE__ */ zod
             .describe(
                 'Variant keys to exclude from metric result calculations. Excluded variants are still served to users but omitted from statistical analysis. The baseline variant and holdout pseudo-variants cannot be excluded. Canonical home for what historically lived in `parameters.excluded_variants`.'
             ),
-        secondary_metrics: zod.unknown().optional(),
+        secondary_metrics: jsonValueSchema.optional(),
         saved_metrics_ids: zod
             .array(zod.unknown())
             .nullish()
             .describe(
                 "IDs of shared saved metrics to attach to this experiment. Each item has 'id' (saved metric ID) and 'metadata' with 'type' (primary or secondary)."
             ),
-        filters: zod.unknown().optional(),
+        filters: jsonValueSchema.optional(),
         archived: zod
             .boolean()
             .default(experimentsDuplicateCreateBodyArchivedDefault)
@@ -11297,8 +11290,8 @@ export const ExperimentsDuplicateCreateBody = /* @__PURE__ */ zod
             ])
             .optional()
             .describe('Secondary metrics for additional measurements. Same format as primary metrics.'),
-        stats_config: zod.unknown().optional(),
-        scheduling_config: zod.unknown().optional(),
+        stats_config: jsonValueSchema.optional(),
+        scheduling_config: jsonValueSchema.optional(),
         allow_unknown_events: zod
             .boolean()
             .default(experimentsDuplicateCreateBodyAllowUnknownEventsDefault)
@@ -11324,8 +11317,8 @@ export const ExperimentsDuplicateCreateBody = /* @__PURE__ */ zod
             .max(experimentsDuplicateCreateBodyConclusionCommentMax)
             .nullish()
             .describe('Comment about the experiment conclusion.'),
-        primary_metrics_ordered_uuids: zod.unknown().optional(),
-        secondary_metrics_ordered_uuids: zod.unknown().optional(),
+        primary_metrics_ordered_uuids: jsonValueSchema.optional(),
+        secondary_metrics_ordered_uuids: jsonValueSchema.optional(),
         only_count_matured_users: zod.boolean().optional(),
         update_feature_flag_params: zod
             .boolean()

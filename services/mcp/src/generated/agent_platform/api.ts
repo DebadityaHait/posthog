@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * Agent applications — the deployable unit of the platform.
  *
@@ -166,7 +168,7 @@ export const AgentApplicationsRevisionsCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             'Storage-prefix metadata for the bundle, e.g. `fs://my-agent/`. Optional — leave blank and the server fills `fs://<application-slug>/`. Bundles are addressed by revision id regardless, so this is only a prefix hint.'
         ),
-    spec: zod.unknown().optional(),
+    spec: jsonValueSchema.optional(),
 })
 
 /**
@@ -251,7 +253,7 @@ export const AgentApplicationsRevisionsPartialUpdateBody = /* @__PURE__ */ zod.o
         .describe(
             'Storage-prefix metadata for the bundle, e.g. `fs://my-agent/`. Optional — leave blank and the server fills `fs://<application-slug>/`. Bundles are addressed by revision id regardless, so this is only a prefix hint.'
         ),
-    spec: zod.unknown().optional(),
+    spec: jsonValueSchema.optional(),
 })
 
 /**
@@ -778,11 +780,9 @@ export const AgentApplicationsRevisionsToolsDryRunCreateParams = /* @__PURE__ */
 
 export const AgentApplicationsRevisionsToolsDryRunCreateBody = /* @__PURE__ */ zod
     .object({
-        args: zod
-            .unknown()
-            .describe(
-                "Synthetic args the tool's `actions.default` is called with. Free-form JSON; the sandbox doesn't validate against the tool's `args_schema` — that's the author's responsibility to keep in sync."
-            ),
+        args: jsonValueSchema.describe(
+            "Synthetic args the tool's `actions.default` is called with. Free-form JSON; the sandbox doesn't validate against the tool's `args_schema` — that's the author's responsibility to keep in sync."
+        ),
         mock_secrets: zod
             .record(zod.string(), zod.string())
             .optional()

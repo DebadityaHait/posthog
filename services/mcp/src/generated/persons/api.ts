@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * This endpoint is meant for reading and deleting persons. To create or update persons, we recommend using the [capture API](https://posthog.com/docs/api/capture), the `$set` and `$unset` [properties](https://posthog.com/docs/product-analytics/user-properties), or one of our SDKs.
  */
@@ -188,7 +190,7 @@ export const PersonsUpdatePropertyCreateQueryParams = /* @__PURE__ */ zod.object
 
 export const PersonsUpdatePropertyCreateBody = /* @__PURE__ */ zod.object({
     key: zod.string().describe('The property key to set.'),
-    value: zod.unknown().describe('The property value. Can be a string, number, boolean, or object.'),
+    value: jsonValueSchema.describe('The property value. Can be a string, number, boolean, or object.'),
 })
 
 /**

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * Return a structured personal LLM spend analysis for the requesting user. Pass `date_from` / `date_to` (absolute like `2026-04-23` or relative like `-7d`) to bound the window — defaults to the last 30 days, max 90 days. The `product=<ai_product>` query param is required and scopes the tool / model / day / trace breakdowns to a single product; supported values: posthog_code. `by_product` is always returned for cross-product visibility. `by_day` returns a day-ascending spend series for the scoped product. Use `refresh=true` to bypass the 5-minute response cache.
  */
@@ -562,7 +564,7 @@ export const LlmAnalyticsClusteringJobsCreateBody = /* @__PURE__ */ zod.object({
     analysis_level: zod
         .enum(['trace', 'generation', 'evaluation'])
         .describe('* `trace` - trace\n* `generation` - generation\n* `evaluation` - evaluation'),
-    event_filters: zod.unknown().optional(),
+    event_filters: jsonValueSchema.optional(),
     enabled: zod.boolean().optional(),
 })
 
@@ -598,7 +600,7 @@ export const LlmAnalyticsClusteringJobsPartialUpdateBody = /* @__PURE__ */ zod.o
         .enum(['trace', 'generation', 'evaluation'])
         .optional()
         .describe('* `trace` - trace\n* `generation` - generation\n* `evaluation` - evaluation'),
-    event_filters: zod.unknown().optional(),
+    event_filters: jsonValueSchema.optional(),
     enabled: zod.boolean().optional(),
 })
 
@@ -698,8 +700,7 @@ export const LlmAnalyticsEvaluationReportsCreateBody = /* @__PURE__ */ zod.objec
         .describe(
             "RFC 5545 recurrence rule string for scheduled reports. Only daily and weekly cadences are supported: use 'FREQ=DAILY' or 'FREQ=WEEKLY;BYDAY=MO,FR'. Required when frequency is 'scheduled'; ignored otherwise."
         ),
-    delivery_targets: zod
-        .unknown()
+    delivery_targets: jsonValueSchema
         .optional()
         .describe(
             "List of delivery targets. Each entry is either {type: 'email', value: 'user@example.com'} or {type: 'slack', integration_id: <int>, channel: '<channel>'}. Slack integration_id must belong to this team."
@@ -792,8 +793,7 @@ export const LlmAnalyticsEvaluationReportsPartialUpdateBody = /* @__PURE__ */ zo
         .describe(
             "RFC 5545 recurrence rule string for scheduled reports. Only daily and weekly cadences are supported: use 'FREQ=DAILY' or 'FREQ=WEEKLY;BYDAY=MO,FR'. Required when frequency is 'scheduled'; ignored otherwise."
         ),
-    delivery_targets: zod
-        .unknown()
+    delivery_targets: jsonValueSchema
         .optional()
         .describe(
             "List of delivery targets. Each entry is either {type: 'email', value: 'user@example.com'} or {type: 'slack', integration_id: <int>, channel: '<channel>'}. Slack integration_id must belong to this team."
@@ -1366,8 +1366,7 @@ export const LlmAnalyticsSummarizationCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             "Summary detail level: 'minimal' for 3-5 points, 'detailed' for 5-10 points\n\n* `minimal` - minimal\n* `detailed` - detailed"
         ),
-    data: zod
-        .unknown()
+    data: jsonValueSchema
         .optional()
         .describe(
             'Data to summarize. For traces: {trace, hierarchy}. For events: {event}. Not required when using trace_id or generation_id.'
@@ -1582,7 +1581,7 @@ export const LlmPromptsCreateBody = /* @__PURE__ */ zod.object({
         .string()
         .max(llmPromptsCreateBodyNameMax)
         .describe('Unique prompt name using letters, numbers, hyphens, and underscores only.'),
-    prompt: zod.unknown().describe('Prompt payload as JSON or string data.'),
+    prompt: jsonValueSchema.describe('Prompt payload as JSON or string data.'),
     version_description: zod
         .string()
         .max(llmPromptsCreateBodyVersionDescriptionMax)
@@ -1631,8 +1630,7 @@ export const LlmPromptsNamePartialUpdateParams = /* @__PURE__ */ zod.object({
 export const llmPromptsNamePartialUpdateBodyVersionDescriptionMax = 400
 
 export const LlmPromptsNamePartialUpdateBody = /* @__PURE__ */ zod.object({
-    prompt: zod
-        .unknown()
+    prompt: jsonValueSchema
         .optional()
         .describe('Full prompt payload to publish as a new version. Mutually exclusive with edits.'),
     edits: zod

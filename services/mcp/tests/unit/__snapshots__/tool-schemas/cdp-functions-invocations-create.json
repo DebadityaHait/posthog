@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "clickhouse_event": {
@@ -25,7 +58,9 @@
                         }
                     ]
                 },
-                "bytecode": {},
+                "bytecode": {
+                    "$ref": "#/$defs/__schema0"
+                },
                 "created_at": {
                     "format": "date-time",
                     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
@@ -155,7 +190,9 @@
                             },
                             "type": "array"
                         },
-                        "bytecode": {},
+                        "bytecode": {
+                            "$ref": "#/$defs/__schema0"
+                        },
                         "bytecode_error": {
                             "type": "string"
                         },
@@ -198,7 +235,9 @@
                             "enum": ["events", "person-updates", "data-warehouse-table"],
                             "type": "string"
                         },
-                        "transpiled": {}
+                        "transpiled": {
+                            "$ref": "#/$defs/__schema0"
+                        }
                     },
                     "type": "object"
                 },
@@ -235,8 +274,12 @@
                                 "enum": ["hog", "liquid"],
                                 "type": "string"
                             },
-                            "transpiled": {},
-                            "value": {}
+                            "transpiled": {
+                                "$ref": "#/$defs/__schema0"
+                            },
+                            "value": {
+                                "$ref": "#/$defs/__schema0"
+                            }
                         },
                         "type": "object"
                     },
@@ -260,7 +303,9 @@
                                 },
                                 "type": "array"
                             },
-                            "default": {},
+                            "default": {
+                                "$ref": "#/$defs/__schema0"
+                            },
                             "description": {
                                 "type": "string"
                             },
@@ -356,7 +401,9 @@
                                                 },
                                                 "type": "array"
                                             },
-                                            "bytecode": {},
+                                            "bytecode": {
+                                                "$ref": "#/$defs/__schema0"
+                                            },
                                             "bytecode_error": {
                                                 "type": "string"
                                             },
@@ -399,7 +446,9 @@
                                                 "enum": ["events", "person-updates", "data-warehouse-table"],
                                                 "type": "string"
                                             },
-                                            "transpiled": {}
+                                            "transpiled": {
+                                                "$ref": "#/$defs/__schema0"
+                                            }
                                         },
                                         "type": "object"
                                     },
@@ -418,8 +467,12 @@
                                                     "enum": ["hog", "liquid"],
                                                     "type": "string"
                                                 },
-                                                "transpiled": {},
-                                                "value": {}
+                                                "transpiled": {
+                                                    "$ref": "#/$defs/__schema0"
+                                                },
+                                                "value": {
+                                                    "$ref": "#/$defs/__schema0"
+                                                }
                                             },
                                             "type": "object"
                                         },
@@ -441,7 +494,9 @@
                                                     },
                                                     "type": "array"
                                                 },
-                                                "default": {},
+                                                "default": {
+                                                    "$ref": "#/$defs/__schema0"
+                                                },
                                                 "description": {
                                                     "type": "string"
                                                 },
@@ -539,6 +594,7 @@
                         {
                             "properties": {
                                 "bytecode": {
+                                    "$ref": "#/$defs/__schema0",
                                     "description": "Compiled bytecode for the hash expression. Auto-generated."
                                 },
                                 "hash": {
@@ -644,6 +700,7 @@
                 "template": {
                     "properties": {
                         "category": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Category tags for organizing templates."
                         },
                         "code": {
@@ -667,6 +724,7 @@
                             "description": "What this template does."
                         },
                         "filters": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Default event filters."
                         },
                         "free": {
@@ -689,6 +747,7 @@
                             "type": "string"
                         },
                         "inputs_schema": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Schema defining configurable inputs for functions created from this template."
                         },
                         "mapping_templates": {
@@ -697,6 +756,7 @@
                                     "items": {
                                         "properties": {
                                             "filters": {
+                                                "$ref": "#/$defs/__schema0",
                                                 "description": "Event filters specific to this mapping."
                                             },
                                             "include_by_default": {
@@ -711,9 +771,11 @@
                                                 "description": "Whether this mapping is enabled by default."
                                             },
                                             "inputs": {
+                                                "$ref": "#/$defs/__schema0",
                                                 "description": "Input values specific to this mapping."
                                             },
                                             "inputs_schema": {
+                                                "$ref": "#/$defs/__schema0",
                                                 "description": "Additional input schema fields specific to this mapping."
                                             },
                                             "name": {
@@ -744,6 +806,7 @@
                             "description": "Pre-defined mapping configurations for destination templates."
                         },
                         "masking": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Default PII masking configuration."
                         },
                         "name": {

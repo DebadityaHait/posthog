@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const HogFlowsListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -84,7 +86,7 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                         .describe(
                             "HogQL template defining the dedup/grouping key, e.g. '{person.id}' (once per person) within ttl."
                         ),
-                    bytecode: zod.unknown().optional().describe('Auto-compiled from hash. Do not set.'),
+                    bytecode: jsonValueSchema.optional().describe('Auto-compiled from hash. Do not set.'),
                 }),
                 zod.null(),
             ])
@@ -116,8 +118,8 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                                         events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                         data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                         properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                                        bytecode: zod.unknown().optional(),
-                                        transpiled: zod.unknown().optional(),
+                                        bytecode: jsonValueSchema.optional(),
+                                        transpiled: jsonValueSchema.optional(),
                                         filter_test_accounts: zod.boolean().optional(),
                                         bytecode_error: zod.string().optional(),
                                     })
@@ -136,8 +138,7 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                         .describe(
                             'Conversion window in minutes after a person enters the workflow. null = no explicit window.'
                         ),
-                    bytecode: zod
-                        .unknown()
+                    bytecode: jsonValueSchema
                         .optional()
                         .describe("Compiled server-side from 'filters'. Do not set; ignored if sent."),
                 }),
@@ -217,8 +218,8 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                                 events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                                bytecode: zod.unknown().optional(),
-                                transpiled: zod.unknown().optional(),
+                                bytecode: jsonValueSchema.optional(),
+                                transpiled: jsonValueSchema.optional(),
                                 filter_test_accounts: zod.boolean().optional(),
                                 bytecode_error: zod.string().optional(),
                             }),
@@ -266,8 +267,8 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                                                         properties: zod
                                                             .array(zod.record(zod.string(), zod.unknown()))
                                                             .optional(),
-                                                        bytecode: zod.unknown().optional(),
-                                                        transpiled: zod.unknown().optional(),
+                                                        bytecode: jsonValueSchema.optional(),
+                                                        transpiled: jsonValueSchema.optional(),
                                                         filter_test_accounts: zod.boolean().optional(),
                                                         bytecode_error: zod.string().optional(),
                                                     }),
@@ -313,8 +314,8 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                                                             properties: zod
                                                                 .array(zod.record(zod.string(), zod.unknown()))
                                                                 .optional(),
-                                                            bytecode: zod.unknown().optional(),
-                                                            transpiled: zod.unknown().optional(),
+                                                            bytecode: jsonValueSchema.optional(),
+                                                            transpiled: jsonValueSchema.optional(),
                                                             filter_test_accounts: zod.boolean().optional(),
                                                             bytecode_error: zod.string().optional(),
                                                         }),
@@ -344,8 +345,7 @@ export const HogFlowsCreateBody = /* @__PURE__ */ zod
                         .describe(
                             "Type-specific config keyed by action type. trigger: {type: event|webhook|manual|batch|schedule|tracking_pixel, filters?}. filters shape: {events: [{id, name, type:'events', properties:[<cond>]}], properties:[<cond>], actions:[...], filter_test_accounts:<bool>}. <cond>: {key, value, operator, type: event|person|group}. function*: {template_id, inputs: {<key>: {value: <str>}}}. Wrap values in {value:...} to enable hog templating ({person.x}, {event.x}); flat strings won't interpolate. Dictionary input values are template strings too — write booleans/numbers as single-expression templates ('{true}', '{42}'), which evaluate to the typed value. delay: {delay_duration: '<number><unit>'} where unit is m|h|d. Fractions OK ('0.5m'=30s; seconds unsupported). Per-unit max m<=60, h<=24, d<=30; values above are SILENTLY CLAMPED. Max 30d. conditional_branch: {conditions: [{filters}, ...]}. Index N matches the 'branch' edge with index:N. wait_until_condition: {condition: {filters}, events?: [{filters: {events: [{id, name, type: 'events'}], actions?: [...]}, name?}], max_wait_duration: <duration>} (same rules as delay). Continues when condition.filters match OR any events entry fires; each events entry must target at least one event or action. On resolution (a condition match or any events entry firing) it advances via the 'branch' edge with index:0; the max_wait_duration timeout falls through the 'continue' edge. exit: {reason}."
                         ),
-                    output_variable: zod
-                        .unknown()
+                    output_variable: jsonValueSchema
                         .optional()
                         .describe('Output variable definition for downstream actions.'),
                 })
@@ -419,7 +419,7 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                         .describe(
                             "HogQL template defining the dedup/grouping key, e.g. '{person.id}' (once per person) within ttl."
                         ),
-                    bytecode: zod.unknown().optional().describe('Auto-compiled from hash. Do not set.'),
+                    bytecode: jsonValueSchema.optional().describe('Auto-compiled from hash. Do not set.'),
                 }),
                 zod.null(),
             ])
@@ -453,8 +453,8 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                                         events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                         data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                         properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                                        bytecode: zod.unknown().optional(),
-                                        transpiled: zod.unknown().optional(),
+                                        bytecode: jsonValueSchema.optional(),
+                                        transpiled: jsonValueSchema.optional(),
                                         filter_test_accounts: zod.boolean().optional(),
                                         bytecode_error: zod.string().optional(),
                                     })
@@ -473,8 +473,7 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                         .describe(
                             'Conversion window in minutes after a person enters the workflow. null = no explicit window.'
                         ),
-                    bytecode: zod
-                        .unknown()
+                    bytecode: jsonValueSchema
                         .optional()
                         .describe("Compiled server-side from 'filters'. Do not set; ignored if sent."),
                 }),
@@ -554,8 +553,8 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                                 events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                                bytecode: zod.unknown().optional(),
-                                transpiled: zod.unknown().optional(),
+                                bytecode: jsonValueSchema.optional(),
+                                transpiled: jsonValueSchema.optional(),
                                 filter_test_accounts: zod.boolean().optional(),
                                 bytecode_error: zod.string().optional(),
                             }),
@@ -603,8 +602,8 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                                                         properties: zod
                                                             .array(zod.record(zod.string(), zod.unknown()))
                                                             .optional(),
-                                                        bytecode: zod.unknown().optional(),
-                                                        transpiled: zod.unknown().optional(),
+                                                        bytecode: jsonValueSchema.optional(),
+                                                        transpiled: jsonValueSchema.optional(),
                                                         filter_test_accounts: zod.boolean().optional(),
                                                         bytecode_error: zod.string().optional(),
                                                     }),
@@ -650,8 +649,8 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                                                             properties: zod
                                                                 .array(zod.record(zod.string(), zod.unknown()))
                                                                 .optional(),
-                                                            bytecode: zod.unknown().optional(),
-                                                            transpiled: zod.unknown().optional(),
+                                                            bytecode: jsonValueSchema.optional(),
+                                                            transpiled: jsonValueSchema.optional(),
                                                             filter_test_accounts: zod.boolean().optional(),
                                                             bytecode_error: zod.string().optional(),
                                                         }),
@@ -681,8 +680,7 @@ export const HogFlowsPartialUpdateBody = /* @__PURE__ */ zod
                         .describe(
                             "Type-specific config keyed by action type. trigger: {type: event|webhook|manual|batch|schedule|tracking_pixel, filters?}. filters shape: {events: [{id, name, type:'events', properties:[<cond>]}], properties:[<cond>], actions:[...], filter_test_accounts:<bool>}. <cond>: {key, value, operator, type: event|person|group}. function*: {template_id, inputs: {<key>: {value: <str>}}}. Wrap values in {value:...} to enable hog templating ({person.x}, {event.x}); flat strings won't interpolate. Dictionary input values are template strings too — write booleans/numbers as single-expression templates ('{true}', '{42}'), which evaluate to the typed value. delay: {delay_duration: '<number><unit>'} where unit is m|h|d. Fractions OK ('0.5m'=30s; seconds unsupported). Per-unit max m<=60, h<=24, d<=30; values above are SILENTLY CLAMPED. Max 30d. conditional_branch: {conditions: [{filters}, ...]}. Index N matches the 'branch' edge with index:N. wait_until_condition: {condition: {filters}, events?: [{filters: {events: [{id, name, type: 'events'}], actions?: [...]}, name?}], max_wait_duration: <duration>} (same rules as delay). Continues when condition.filters match OR any events entry fires; each events entry must target at least one event or action. On resolution (a condition match or any events entry firing) it advances via the 'branch' edge with index:0; the max_wait_duration timeout falls through the 'continue' edge. exit: {reason}."
                         ),
-                    output_variable: zod
-                        .unknown()
+                    output_variable: jsonValueSchema
                         .optional()
                         .describe('Output variable definition for downstream actions.'),
                 })
@@ -741,14 +739,12 @@ export const HogFlowsGraphPartialUpdateBody = /* @__PURE__ */ zod.object({
                     .string()
                     .optional()
                     .describe('Action id. Required for update_action, remove_action, replace_action_edges.'),
-                patch: zod
-                    .unknown()
+                patch: jsonValueSchema
                     .optional()
                     .describe(
                         "update_action only. Partial action fields, deep-merged into the existing action; a null leaf deletes that key. e.g. {config: {inputs: {subject: {value: 'Hi'}}}} changes only that input."
                     ),
-                action: zod
-                    .unknown()
+                action: jsonValueSchema
                     .optional()
                     .describe(
                         'add_action only. A full action node {id, name, type, config, ...}; same shape as in actions.'
@@ -986,8 +982,7 @@ export const HogFlowsSchedulesPartialUpdateBody = /* @__PURE__ */ zod.object({
         .max(hogFlowsSchedulesPartialUpdateBodyTimezoneMax)
         .optional()
         .describe("IANA timezone for interpreting the RRULE (default 'UTC')."),
-    variables: zod
-        .unknown()
+    variables: jsonValueSchema
         .optional()
         .describe('Variable value overrides merged with the workflow defaults on each run.'),
 })

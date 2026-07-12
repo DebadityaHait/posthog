@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const HogFunctionsListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -112,7 +114,7 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
                 choices: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                 searchable: zod.boolean().optional(),
                 required: zod.boolean().default(hogFunctionsCreateBodyInputsSchemaItemRequiredDefault),
-                default: zod.unknown().optional(),
+                default: jsonValueSchema.optional(),
                 secret: zod.boolean().default(hogFunctionsCreateBodyInputsSchemaItemSecretDefault),
                 hidden: zod.boolean().default(hogFunctionsCreateBodyInputsSchemaItemHiddenDefault),
                 description: zod.string().optional(),
@@ -125,11 +127,11 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
         .record(
             zod.string(),
             zod.object({
-                value: zod.unknown().optional(),
+                value: jsonValueSchema.optional(),
                 templating: zod.enum(['hog', 'liquid']).optional().describe('* `hog` - hog\n* `liquid` - liquid'),
                 bytecode: zod.array(zod.unknown()).optional(),
                 order: zod.number().optional(),
-                transpiled: zod.unknown().optional(),
+                transpiled: jsonValueSchema.optional(),
             })
         )
         .optional()
@@ -146,8 +148,8 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
             events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
             data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
             properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-            bytecode: zod.unknown().optional(),
-            transpiled: zod.unknown().optional(),
+            bytecode: jsonValueSchema.optional(),
+            transpiled: jsonValueSchema.optional(),
             filter_test_accounts: zod.boolean().optional(),
             bytecode_error: zod.string().optional(),
         })
@@ -163,8 +165,7 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
                     .describe('Time-to-live in seconds for the masking cache (60–86400).'),
                 threshold: zod.number().nullish().describe('Optional threshold count before masking applies.'),
                 hash: zod.string().describe('Hog expression used to compute the masking hash.'),
-                bytecode: zod
-                    .unknown()
+                bytecode: jsonValueSchema
                     .optional()
                     .describe('Compiled bytecode for the hash expression. Auto-generated.'),
             }),
@@ -208,7 +209,7 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
                             required: zod
                                 .boolean()
                                 .default(hogFunctionsCreateBodyMappingsItemInputsSchemaItemRequiredDefault),
-                            default: zod.unknown().optional(),
+                            default: jsonValueSchema.optional(),
                             secret: zod
                                 .boolean()
                                 .default(hogFunctionsCreateBodyMappingsItemInputsSchemaItemSecretDefault),
@@ -224,14 +225,14 @@ export const HogFunctionsCreateBody = /* @__PURE__ */ zod.object({
                     .record(
                         zod.string(),
                         zod.object({
-                            value: zod.unknown().optional(),
+                            value: jsonValueSchema.optional(),
                             templating: zod
                                 .enum(['hog', 'liquid'])
                                 .optional()
                                 .describe('* `hog` - hog\n* `liquid` - liquid'),
                             bytecode: zod.array(zod.unknown()).optional(),
                             order: zod.number().optional(),
-                            transpiled: zod.unknown().optional(),
+                            transpiled: jsonValueSchema.optional(),
                         })
                     )
                     .optional(),
@@ -363,7 +364,7 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
                 choices: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                 searchable: zod.boolean().optional(),
                 required: zod.boolean().default(hogFunctionsPartialUpdateBodyInputsSchemaItemRequiredDefault),
-                default: zod.unknown().optional(),
+                default: jsonValueSchema.optional(),
                 secret: zod.boolean().default(hogFunctionsPartialUpdateBodyInputsSchemaItemSecretDefault),
                 hidden: zod.boolean().default(hogFunctionsPartialUpdateBodyInputsSchemaItemHiddenDefault),
                 description: zod.string().optional(),
@@ -376,11 +377,11 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
         .record(
             zod.string(),
             zod.object({
-                value: zod.unknown().optional(),
+                value: jsonValueSchema.optional(),
                 templating: zod.enum(['hog', 'liquid']).optional().describe('* `hog` - hog\n* `liquid` - liquid'),
                 bytecode: zod.array(zod.unknown()).optional(),
                 order: zod.number().optional(),
-                transpiled: zod.unknown().optional(),
+                transpiled: jsonValueSchema.optional(),
             })
         )
         .optional()
@@ -397,8 +398,8 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
             events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
             data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
             properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-            bytecode: zod.unknown().optional(),
-            transpiled: zod.unknown().optional(),
+            bytecode: jsonValueSchema.optional(),
+            transpiled: jsonValueSchema.optional(),
             filter_test_accounts: zod.boolean().optional(),
             bytecode_error: zod.string().optional(),
         })
@@ -414,8 +415,7 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
                     .describe('Time-to-live in seconds for the masking cache (60–86400).'),
                 threshold: zod.number().nullish().describe('Optional threshold count before masking applies.'),
                 hash: zod.string().describe('Hog expression used to compute the masking hash.'),
-                bytecode: zod
-                    .unknown()
+                bytecode: jsonValueSchema
                     .optional()
                     .describe('Compiled bytecode for the hash expression. Auto-generated.'),
             }),
@@ -459,7 +459,7 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
                             required: zod
                                 .boolean()
                                 .default(hogFunctionsPartialUpdateBodyMappingsItemInputsSchemaItemRequiredDefault),
-                            default: zod.unknown().optional(),
+                            default: jsonValueSchema.optional(),
                             secret: zod
                                 .boolean()
                                 .default(hogFunctionsPartialUpdateBodyMappingsItemInputsSchemaItemSecretDefault),
@@ -475,14 +475,14 @@ export const HogFunctionsPartialUpdateBody = /* @__PURE__ */ zod.object({
                     .record(
                         zod.string(),
                         zod.object({
-                            value: zod.unknown().optional(),
+                            value: jsonValueSchema.optional(),
                             templating: zod
                                 .enum(['hog', 'liquid'])
                                 .optional()
                                 .describe('* `hog` - hog\n* `liquid` - liquid'),
                             bytecode: zod.array(zod.unknown()).optional(),
                             order: zod.number().optional(),
-                            transpiled: zod.unknown().optional(),
+                            transpiled: jsonValueSchema.optional(),
                         })
                     )
                     .optional(),
@@ -656,7 +656,7 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                 .string()
                 .optional()
                 .describe('Source code. Hog language for most types; TypeScript for site_destination and site_app.'),
-            bytecode: zod.unknown().optional(),
+            bytecode: jsonValueSchema.optional(),
             transpiled: zod.string().nullish(),
             inputs_schema: zod
                 .array(
@@ -690,7 +690,7 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                         required: zod
                             .boolean()
                             .default(hogFunctionsInvocationsCreateBodyConfigurationOneInputsSchemaItemRequiredDefault),
-                        default: zod.unknown().optional(),
+                        default: jsonValueSchema.optional(),
                         secret: zod
                             .boolean()
                             .default(hogFunctionsInvocationsCreateBodyConfigurationOneInputsSchemaItemSecretDefault),
@@ -712,14 +712,14 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                 .record(
                     zod.string(),
                     zod.object({
-                        value: zod.unknown().optional(),
+                        value: jsonValueSchema.optional(),
                         templating: zod
                             .enum(['hog', 'liquid'])
                             .optional()
                             .describe('* `hog` - hog\n* `liquid` - liquid'),
                         bytecode: zod.array(zod.unknown()).optional(),
                         order: zod.number().optional(),
-                        transpiled: zod.unknown().optional(),
+                        transpiled: jsonValueSchema.optional(),
                     })
                 )
                 .optional()
@@ -736,8 +736,8 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                     events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                     data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                     properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                    bytecode: zod.unknown().optional(),
-                    transpiled: zod.unknown().optional(),
+                    bytecode: jsonValueSchema.optional(),
+                    transpiled: jsonValueSchema.optional(),
                     filter_test_accounts: zod.boolean().optional(),
                     bytecode_error: zod.string().optional(),
                 })
@@ -753,8 +753,7 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                             .describe('Time-to-live in seconds for the masking cache (60–86400).'),
                         threshold: zod.number().nullish().describe('Optional threshold count before masking applies.'),
                         hash: zod.string().describe('Hog expression used to compute the masking hash.'),
-                        bytecode: zod
-                            .unknown()
+                        bytecode: jsonValueSchema
                             .optional()
                             .describe('Compiled bytecode for the hash expression. Auto-generated.'),
                     }),
@@ -800,7 +799,7 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                                         .default(
                                             hogFunctionsInvocationsCreateBodyConfigurationOneMappingsItemInputsSchemaItemRequiredDefault
                                         ),
-                                    default: zod.unknown().optional(),
+                                    default: jsonValueSchema.optional(),
                                     secret: zod
                                         .boolean()
                                         .default(
@@ -825,14 +824,14 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                             .record(
                                 zod.string(),
                                 zod.object({
-                                    value: zod.unknown().optional(),
+                                    value: jsonValueSchema.optional(),
                                     templating: zod
                                         .enum(['hog', 'liquid'])
                                         .optional()
                                         .describe('* `hog` - hog\n* `liquid` - liquid'),
                                     bytecode: zod.array(zod.unknown()).optional(),
                                     order: zod.number().optional(),
-                                    transpiled: zod.unknown().optional(),
+                                    transpiled: jsonValueSchema.optional(),
                                 })
                             )
                             .optional(),
@@ -850,8 +849,8 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                                 events: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 data_warehouse: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
                                 properties: zod.array(zod.record(zod.string(), zod.unknown())).optional(),
-                                bytecode: zod.unknown().optional(),
-                                transpiled: zod.unknown().optional(),
+                                bytecode: jsonValueSchema.optional(),
+                                transpiled: jsonValueSchema.optional(),
                                 filter_test_accounts: zod.boolean().optional(),
                                 bytecode_error: zod.string().optional(),
                             })
@@ -875,9 +874,9 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                         .max(hogFunctionsInvocationsCreateBodyConfigurationOneTemplateOneCodeLanguageMax)
                         .optional()
                         .describe("Programming language: 'hog' or 'javascript'."),
-                    inputs_schema: zod
-                        .unknown()
-                        .describe('Schema defining configurable inputs for functions created from this template.'),
+                    inputs_schema: jsonValueSchema.describe(
+                        'Schema defining configurable inputs for functions created from this template.'
+                    ),
                     type: zod
                         .string()
                         .max(hogFunctionsInvocationsCreateBodyConfigurationOneTemplateOneTypeMax)
@@ -887,11 +886,11 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                         .max(hogFunctionsInvocationsCreateBodyConfigurationOneTemplateOneStatusMax)
                         .optional()
                         .describe('Lifecycle status: alpha, beta, stable, deprecated, or hidden.'),
-                    category: zod.unknown().optional().describe('Category tags for organizing templates.'),
+                    category: jsonValueSchema.optional().describe('Category tags for organizing templates.'),
                     free: zod.boolean().optional().describe('Whether available on free plans.'),
                     icon_url: zod.string().nullish().describe("URL for the template's icon."),
-                    filters: zod.unknown().optional().describe('Default event filters.'),
-                    masking: zod.unknown().optional().describe('Default PII masking configuration.'),
+                    filters: jsonValueSchema.optional().describe('Default event filters.'),
+                    masking: jsonValueSchema.optional().describe('Default PII masking configuration.'),
                     mapping_templates: zod
                         .array(
                             zod.object({
@@ -906,10 +905,9 @@ export const HogFunctionsInvocationsCreateBody = /* @__PURE__ */ zod.object({
                                     .describe(
                                         'Whether this mapping should match all events by default, hiding the event filter UI.'
                                     ),
-                                filters: zod.unknown().optional().describe('Event filters specific to this mapping.'),
-                                inputs: zod.unknown().optional().describe('Input values specific to this mapping.'),
-                                inputs_schema: zod
-                                    .unknown()
+                                filters: jsonValueSchema.optional().describe('Event filters specific to this mapping.'),
+                                inputs: jsonValueSchema.optional().describe('Input values specific to this mapping.'),
+                                inputs_schema: jsonValueSchema
                                     .optional()
                                     .describe('Additional input schema fields specific to this mapping.'),
                             })

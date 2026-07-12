@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const CohortsListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -96,13 +98,13 @@ export const CohortsCreateBody = /* @__PURE__ */ zod.object({
                                                     zod.object({
                                                         type: zod.enum(['event', 'element']),
                                                         key: zod.string(),
-                                                        value: zod.unknown(),
+                                                        value: jsonValueSchema,
                                                         operator: zod.union([zod.string(), zod.null()]).optional(),
                                                     }),
                                                     zod.object({
                                                         type: zod.literal('hogql'),
                                                         key: zod.string(),
-                                                        value: zod.unknown().optional(),
+                                                        value: jsonValueSchema.optional(),
                                                     }),
                                                 ])
                                             ),
@@ -125,7 +127,7 @@ export const CohortsCreateBody = /* @__PURE__ */ zod.object({
                                 }),
                                 zod.object({
                                     operator: zod.union([zod.string(), zod.null()]).optional(),
-                                    value: zod.unknown().optional(),
+                                    value: jsonValueSchema.optional(),
                                     bytecode: zod.union([zod.array(zod.unknown()), zod.null()]).optional(),
                                     bytecode_error: zod.union([zod.string(), zod.null()]).optional(),
                                     conditionHash: zod.union([zod.string(), zod.null()]).optional(),
@@ -138,7 +140,7 @@ export const CohortsCreateBody = /* @__PURE__ */ zod.object({
                                 zod
                                     .object({
                                         operator: zod.union([zod.string(), zod.null()]).optional(),
-                                        value: zod.unknown().optional(),
+                                        value: jsonValueSchema.optional(),
                                         bytecode: zod.union([zod.array(zod.unknown()), zod.null()]).optional(),
                                         bytecode_error: zod.union([zod.string(), zod.null()]).optional(),
                                         conditionHash: zod.union([zod.string(), zod.null()]).optional(),
@@ -164,7 +166,7 @@ export const CohortsCreateBody = /* @__PURE__ */ zod.object({
             zod.null(),
         ])
         .optional(),
-    query: zod.unknown().optional(),
+    query: jsonValueSchema.optional(),
     is_static: zod.boolean().optional(),
     cohort_type: zod
         .union([
@@ -253,13 +255,13 @@ export const CohortsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                                     zod.object({
                                                         type: zod.enum(['event', 'element']),
                                                         key: zod.string(),
-                                                        value: zod.unknown(),
+                                                        value: jsonValueSchema,
                                                         operator: zod.union([zod.string(), zod.null()]).optional(),
                                                     }),
                                                     zod.object({
                                                         type: zod.literal('hogql'),
                                                         key: zod.string(),
-                                                        value: zod.unknown().optional(),
+                                                        value: jsonValueSchema.optional(),
                                                     }),
                                                 ])
                                             ),
@@ -284,7 +286,7 @@ export const CohortsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                 }),
                                 zod.object({
                                     operator: zod.union([zod.string(), zod.null()]).optional(),
-                                    value: zod.unknown().optional(),
+                                    value: jsonValueSchema.optional(),
                                     bytecode: zod.union([zod.array(zod.unknown()), zod.null()]).optional(),
                                     bytecode_error: zod.union([zod.string(), zod.null()]).optional(),
                                     conditionHash: zod.union([zod.string(), zod.null()]).optional(),
@@ -299,7 +301,7 @@ export const CohortsPartialUpdateBody = /* @__PURE__ */ zod.object({
                                 zod
                                     .object({
                                         operator: zod.union([zod.string(), zod.null()]).optional(),
-                                        value: zod.unknown().optional(),
+                                        value: jsonValueSchema.optional(),
                                         bytecode: zod.union([zod.array(zod.unknown()), zod.null()]).optional(),
                                         bytecode_error: zod.union([zod.string(), zod.null()]).optional(),
                                         conditionHash: zod.union([zod.string(), zod.null()]).optional(),
@@ -325,7 +327,7 @@ export const CohortsPartialUpdateBody = /* @__PURE__ */ zod.object({
             zod.null(),
         ])
         .optional(),
-    query: zod.unknown().optional(),
+    query: jsonValueSchema.optional(),
     is_static: zod.boolean().optional(),
     cohort_type: zod
         .union([

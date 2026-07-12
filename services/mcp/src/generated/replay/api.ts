@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * Override list to include synthetic playlists.
  *
@@ -54,8 +56,7 @@ export const SessionRecordingPlaylistsCreateBody = /* @__PURE__ */ zod.object({
     description: zod.string().optional().describe("Optional description of the playlist's purpose or contents."),
     pinned: zod.boolean().optional().describe('Whether this playlist is pinned to the top of the list.'),
     deleted: zod.boolean().optional().describe('Set to true to soft-delete the playlist.'),
-    filters: zod
-        .unknown()
+    filters: jsonValueSchema
         .optional()
         .describe(
             "JSON object with recording filter criteria. Only used when type is 'filters'. Defines which recordings match this saved filter view. When updating a filters-type playlist, you must include the existing filters alongside any other changes — omitting filters will be treated as removing them."
@@ -103,8 +104,7 @@ export const SessionRecordingPlaylistsPartialUpdateBody = /* @__PURE__ */ zod.ob
     description: zod.string().optional().describe("Optional description of the playlist's purpose or contents."),
     pinned: zod.boolean().optional().describe('Whether this playlist is pinned to the top of the list.'),
     deleted: zod.boolean().optional().describe('Set to true to soft-delete the playlist.'),
-    filters: zod
-        .unknown()
+    filters: jsonValueSchema
         .optional()
         .describe(
             "JSON object with recording filter criteria. Only used when type is 'filters'. Defines which recordings match this saved filter view. When updating a filters-type playlist, you must include the existing filters alongside any other changes — omitting filters will be treated as removing them."

@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "href": {
@@ -11,7 +44,9 @@
                 }
             ]
         },
-        "meta": {},
+        "meta": {
+            "$ref": "#/$defs/__schema0"
+        },
         "path": {
             "description": "Slash-delimited location of the channel, e.g. \"Marketing/Q1 Campaigns\". Intermediate folders are created automatically.",
             "type": "string"

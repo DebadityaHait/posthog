@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 /**
  * Read-only access to a session's observations across every scanner the caller can read, for the replay-page dock.
  */
@@ -201,13 +203,10 @@ export const VisionScannersCreateBody = /* @__PURE__ */ zod.object({
         .describe(
             'What the scanner does: monitor, classifier, scorer, or summarizer.\n\n* `monitor` - Monitor\n* `classifier` - Classifier\n* `scorer` - Scorer\n* `summarizer` - Summarizer'
         ),
-    scanner_config: zod
-        .unknown()
-        .describe(
-            'Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`.'
-        ),
-    query: zod
-        .unknown()
+    scanner_config: jsonValueSchema.describe(
+        'Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`.'
+    ),
+    query: jsonValueSchema
         .optional()
         .describe(
             'Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save — the schedule controls time, not the user.'
@@ -303,14 +302,12 @@ export const VisionScannersPartialUpdateBody = /* @__PURE__ */ zod.object({
         .describe(
             'What the scanner does: monitor, classifier, scorer, or summarizer.\n\n* `monitor` - Monitor\n* `classifier` - Classifier\n* `scorer` - Scorer\n* `summarizer` - Summarizer'
         ),
-    scanner_config: zod
-        .unknown()
+    scanner_config: jsonValueSchema
         .optional()
         .describe(
             'Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`.'
         ),
-    query: zod
-        .unknown()
+    query: jsonValueSchema
         .optional()
         .describe(
             'Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save — the schedule controls time, not the user.'
@@ -614,8 +611,7 @@ export const visionScannersEstimateCreateBodyModelDefault = `gemini-3-flash-prev
 
 export const VisionScannersEstimateCreateBody = /* @__PURE__ */ zod
     .object({
-        query: zod
-            .unknown()
+        query: jsonValueSchema
             .optional()
             .describe(
                 'Proposed `RecordingsQuery` for the candidate filter. `date_from`/`date_to` are ignored — the estimate always uses a fixed 30-day lookback. Omit to estimate against all recordings.'

@@ -8,6 +8,8 @@
  */
 import * as zod from 'zod'
 
+const jsonValueSchema = /* @__PURE__ */ zod.json()
+
 export const DashboardsListParams = /* @__PURE__ */ zod.object({
     project_id: zod
         .string()
@@ -55,7 +57,7 @@ export const DashboardsCreateBody = /* @__PURE__ */ zod
         name: zod.string().max(dashboardsCreateBodyNameMax).nullish(),
         description: zod.string().optional(),
         pinned: zod.boolean().optional(),
-        breakdown_colors: zod.unknown().optional().describe('Custom color mapping for breakdown values.'),
+        breakdown_colors: jsonValueSchema.optional().describe('Custom color mapping for breakdown values.'),
         data_color_theme_id: zod.number().nullish().describe('ID of the color theme used for chart visualizations.'),
         tags: zod.array(zod.unknown()).optional(),
         restriction_level: zod
@@ -171,8 +173,7 @@ export const DashboardsPartialUpdateBody = /* @__PURE__ */ zod
                     .describe(
                         "Dashboard-level end of the date range, e.g. '-1d' or an ISO date. Null/omitted means up to now."
                     ),
-                properties: zod
-                    .unknown()
+                properties: jsonValueSchema
                     .optional()
                     .describe(
                         'Dashboard-level property filters applied to every tile (PostHog property filter group).'
@@ -185,7 +186,7 @@ export const DashboardsPartialUpdateBody = /* @__PURE__ */ zod
             .describe(
                 'Dashboard-level filters (date range and properties) applied across all tiles as the source of truth.'
             ),
-        breakdown_colors: zod.unknown().optional().describe('Custom color mapping for breakdown values.'),
+        breakdown_colors: jsonValueSchema.optional().describe('Custom color mapping for breakdown values.'),
         data_color_theme_id: zod.number().nullish().describe('ID of the color theme used for chart visualizations.'),
         tags: zod.array(zod.string()).optional(),
         restriction_level: zod.union([zod.literal(21), zod.literal(37)]).optional(),

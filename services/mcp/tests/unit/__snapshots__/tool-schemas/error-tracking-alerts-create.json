@@ -1,4 +1,37 @@
 {
+    "$defs": {
+        "__schema0": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "null"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "type": "object"
+                }
+            ]
+        }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
         "description": {
@@ -35,7 +68,9 @@
                     },
                     "type": "array"
                 },
-                "bytecode": {},
+                "bytecode": {
+                    "$ref": "#/$defs/__schema0"
+                },
                 "bytecode_error": {
                     "type": "string"
                 },
@@ -78,7 +113,9 @@
                     "enum": ["events", "person-updates", "data-warehouse-table"],
                     "type": "string"
                 },
-                "transpiled": {}
+                "transpiled": {
+                    "$ref": "#/$defs/__schema0"
+                }
             },
             "type": "object"
         },
@@ -112,8 +149,12 @@
                         "enum": ["hog", "liquid"],
                         "type": "string"
                     },
-                    "transpiled": {},
-                    "value": {}
+                    "transpiled": {
+                        "$ref": "#/$defs/__schema0"
+                    },
+                    "value": {
+                        "$ref": "#/$defs/__schema0"
+                    }
                 },
                 "type": "object"
             },
@@ -137,7 +178,9 @@
                         },
                         "type": "array"
                     },
-                    "default": {},
+                    "default": {
+                        "$ref": "#/$defs/__schema0"
+                    },
                     "description": {
                         "type": "string"
                     },
@@ -275,8 +318,12 @@
                                             "enum": ["hog", "liquid"],
                                             "type": "string"
                                         },
-                                        "transpiled": {},
-                                        "value": {}
+                                        "transpiled": {
+                                            "$ref": "#/$defs/__schema0"
+                                        },
+                                        "value": {
+                                            "$ref": "#/$defs/__schema0"
+                                        }
                                     },
                                     "type": "object"
                                 },
@@ -298,7 +345,9 @@
                                             },
                                             "type": "array"
                                         },
-                                        "default": {},
+                                        "default": {
+                                            "$ref": "#/$defs/__schema0"
+                                        },
                                         "description": {
                                             "type": "string"
                                         },
@@ -381,6 +430,7 @@
                 {
                     "properties": {
                         "bytecode": {
+                            "$ref": "#/$defs/__schema0",
                             "description": "Compiled bytecode for the hash expression. Auto-generated."
                         },
                         "hash": {
